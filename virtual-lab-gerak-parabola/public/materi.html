@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#24384e">
+    <meta name="description" content="Virtual Lab Gerak Parabola: media pembelajaran fisika SMA untuk gerak parabola, jangkauan, dan tinggi maksimum.">
+
+    <title>Materi Pembelajaran | Virtual Lab Gerak Parabola</title>
+
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/auth.js"></script>
+
+    <!-- Konfigurasi MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            },
+            options: {
+                skipHtmlTags: [
+                    'script', 'noscript', 'style',
+                    'textarea', 'pre', 'code'
+                ]
+            }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        .formula-box {
+            background: #eff4fa;
+            border-left: 4px solid #3a6ca5;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 18px 0;
+            text-align: center;
+            overflow-x: auto;
+            color: #273443;
+            font-size: 17px;
+        }
+
+        .formula-box small {
+            display: block;
+            margin-top: 15px;
+            color: #6f7984;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .equation {
+            margin: 16px 0;
+            padding: 12px;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .example-box {
+            background: #fafcf8;
+            border: 1px solid #e3e9f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .example-box p {
+            margin-top: 12px;
+        }
+
+        .topic-section {
+            line-height: 1.8;
+        }
+
+        .topic-section h3 {
+            margin-top: 25px;
+        }
+
+        .topic-figure {
+            margin: 25px auto;
+            text-align: center;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .topic-figure svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .topic-figure figcaption {
+            color: #88919b;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .mat-table td,
+        .mat-table th {
+            padding: 12px;
+        }
+
+        mjx-container {
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        @media(max-width:600px) {
+            .formula-box {
+                padding: 15px 10px;
+                font-size: 15px;
+            }
+
+            .example-box {
+                padding: 14px;
+            }
+        }
+        /* PETA KONSEP */
+        .cmap {
+            background: #ffffff;
+            border: 1px solid #e0e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            margin: 0 0 22px;
+        }
+
+        .cmap h2 {
+            margin: 0 0 4px;
+            font-size: 19px;
+            color: #24384e;
+        }
+
+        .cmap-intro {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: #78838f;
+        }
+
+        .cm-node {
+            border: 1.5px solid #3a6ca5;
+            border-radius: 12px;
+            background: #eff4fa;
+            padding: 11px 14px;
+            text-align: center;
+            line-height: 1.45;
+            color: #24384e;
+        }
+
+        .cm-node b {
+            display: block;
+            font-size: 14.5px;
+        }
+
+        .cm-node .cm-eq {
+            display: block;
+            margin-top: 3px;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 16px;
+            color: #285283;
+        }
+
+        .cm-node small {
+            display: block;
+            margin-top: 3px;
+            font-size: 11.5px;
+            color: #626b76;
+        }
+
+        .cm-root {
+            max-width: 420px;
+            margin: 0 auto;
+            background: #24384e;
+            border-color: #24384e;
+            color: #ffffff;
+        }
+
+        .cm-root small {
+            color: #d2ddeb;
+        }
+
+        .cm-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 6px 0;
+            color: #626b76;
+            font-size: 12px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .cm-link::after {
+            content: "\25BC";
+            font-style: normal;
+            color: #3a6ca5;
+            font-size: 12px;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .cm-branches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 4px;
+        }
+
+        .cm-branch {
+            border: 1px dashed #b7c8dc;
+            border-radius: 14px;
+            padding: 12px;
+            min-width: 0;
+        }
+
+        .cm-branch-title {
+            display: block;
+            margin: 0 0 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #3a6ca5;
+            text-align: center;
+        }
+
+        .cm-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .cm-key {
+            background: #3a6ca5;
+            border-color: #3a6ca5;
+            color: #ffffff;
+        }
+
+        .cm-key .cm-eq,
+        .cm-key small {
+            color: #ffffff;
+        }
+
+        @media (max-width: 760px) {
+            .cm-branches {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .cmap {
+                padding: 16px 12px;
+            }
+
+            .cm-pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* VIDEO PEMBELAJARAN */
+        .video-box {
+            margin: 22px 0;
+            padding: 16px;
+            background: #fafcf8;
+            border: 1px solid #dbe3ed;
+            border-radius: 12px;
+        }
+
+        .topic-section .video-box h3 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            color: #24384e;
+        }
+
+        .video-box p {
+            margin: 0 0 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #6f7984;
+        }
+
+        .yt-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #181f28;
+        }
+
+        .yt-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .yt-link {
+            display: inline-block;
+            margin-top: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #3a6ca5;
+            text-decoration: none;
+        }
+
+        .yt-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width:600px) {
+            .video-box {
+                padding: 12px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <script src="js/sidebar.js"></script>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <div class="breadcrumb">
+                VIRTUAL LAB / <strong>Materi Pembelajaran</strong>
+            </div>
+            <div class="profile">
+                <div class="profile-avatar">S</div>
+                <div>
+                    <strong>Peserta Didik</strong>
+                    <small>Siswa Fisika SMA</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-header">
+                <h1>Materi Pembelajaran</h1>
+                <p>Pelajari konsep gerak parabola: komponen kecepatan, tinggi maksimum, jangkauan, dan peluncuran horizontal sebelum melakukan percobaan.</p>
+            </div>
+
+            <div class="ach" data-ach="materi"></div>
+
+            <section class="cmap" id="petaKonsep" aria-label="Peta konsep gerak parabola">
+                <h2>Peta Konsep</h2>
+                <p class="cmap-intro">Lihat dulu hubungan antar konsep, lalu pelajari tiap topik di bawah.</p>
+                <div class="cm-node cm-root">
+                    <b>GERAK PARABOLA</b>
+                    <small>Perpaduan GLB arah horizontal dan GLBB arah vertikal</small>
+                </div>
+                <div class="cm-link">diuraikan menjadi</div>
+                <div class="cm-branches">
+                    <div class="cm-branch">
+                        <span class="cm-branch-title">Arah horizontal (sumbu x)</span>
+                        <div class="cm-node cm-key"><b>GLB</b><span class="cm-eq">x = v₀ cos θ · t</span><small>kecepatan tetap, a = 0</small></div>
+                    </div>
+                    <div class="cm-branch">
+                        <span class="cm-branch-title">Arah vertikal (sumbu y)</span>
+                        <div class="cm-node cm-key"><b>GLBB</b><span class="cm-eq">y = h₀ + v₀ sin θ · t − ½ g t²</span><small>percepatan a = −g</small></div>
+                    </div>
+                </div>
+                <div class="cm-link">menghasilkan</div>
+                <div class="cm-pair">
+                    <div class="cm-node"><b>Tinggi maksimum</b><span class="cm-eq">h = v₀y² / 2g</span><small>saat v<sub>y</sub> = 0</small></div>
+                    <div class="cm-node"><b>Jangkauan</b><span class="cm-eq">R = v₀² sin 2θ / g</span><small>jarak mendatar maksimum</small></div>
+                </div>
+            </section>
+
+            <div class="topic-tabs" id="topicTabs">
+                <button class="topic-tab active" data-topic="0">Konsep Dasar</button>
+                <button class="topic-tab" data-topic="1">Komponen Kecepatan</button>
+                <button class="topic-tab" data-topic="2">Tinggi &amp; Jangkauan</button>
+                <button class="topic-tab" data-topic="3">Peluncuran Horizontal</button>
+            </div>
+
+            <article class="topic-section page-panel active" id="topic0">
+                <h2>1. Konsep Dasar Gerak Parabola</h2>
+                <p>Gerak parabola adalah gerak benda yang diberi kecepatan awal dengan sudut tertentu terhadap horizontal, lalu bergerak hanya karena pengaruh gravitasi. Lintasannya berbentuk <strong>parabola</strong>. Contohnya bola yang ditendang, lemparan lembing, dan peluru meriam.</p>
+                <p>Jika hambatan udara diabaikan, gerak ini dapat dipisah menjadi dua gerak yang berjalan bersamaan dan tidak saling memengaruhi:</p>
+                <div class="formula-box">
+                    \[ \boxed{\text{horizontal: GLB } (a_x=0)} \qquad \boxed{\text{vertikal: GLBB } (a_y=-g)} \]
+                    <small>Kecepatan horizontal selalu tetap, sedangkan kecepatan vertikal berubah akibat gravitasi.</small>
+                </div>
+                <figure class="topic-figure"><svg viewBox="0 0 360 200" width="360" role="img" aria-label="Lintasan parabola"><line x1="30" y1="170" x2="345" y2="170" stroke="#586573" stroke-width="2"/><line x1="30" y1="170" x2="30" y2="15" stroke="#586573" stroke-width="2"/><path d="M30 170 Q150 -40 300 170" fill="none" stroke="#3a6ca5" stroke-width="3"/><circle cx="165" cy="65" r="5" fill="#24384e"/><text x="172" y="62" font-size="11" fill="#24384e">titik tertinggi (v<tspan font-size="8" dy="2">y</tspan><tspan dy="-2"> = 0)</tspan></text><text x="300" y="188" font-size="12" fill="#586573">x</text><text x="14" y="22" font-size="12" fill="#586573">y</text></svg><figcaption>Lintasan parabola: kecepatan horizontal tetap, kecepatan vertikal nol di titik tertinggi.</figcaption></figure>
+                <h3>Ciri-ciri penting</h3>
+                <p>Percepatan selalu \(g\) ke bawah, termasuk di titik tertinggi. Kecepatan paling kecil di titik tertinggi, yaitu sebesar \(v_x\). Benda sampai di tanah dengan laju sama seperti saat diluncurkan jika \(h_0=0\).</p>
+                <div class="example-box"><b>Contoh:</b> Bola ditendang dengan sudut elevasi. Di titik tertinggi, bola berhenti bergerak ke atas, tetapi tetap bergerak mendatar. Jadi kecepatannya <strong>tidak nol</strong>.</div>
+            </article>
+
+            <article class="topic-section page-panel" id="topic1">
+                <h2>2. Komponen Kecepatan dan Posisi</h2>
+                <p>Kecepatan awal \(v_0\) dengan sudut elevasi \(\theta\) diuraikan menjadi komponen horizontal dan vertikal:</p>
+                <div class="formula-box">
+                    \[ \boxed{v_{0x}=v_0\cos\theta} \qquad \boxed{v_{0y}=v_0\sin\theta} \]
+                </div>
+                <p>Pada waktu \(t\), kecepatan dan posisi proyektil adalah:</p>
+                <div class="formula-box">
+                    \[ v_x=v_0\cos\theta \qquad v_y=v_0\sin\theta-gt \]
+                    \[ x=v_0\cos\theta\;t \qquad y=h_0+v_0\sin\theta\;t-\tfrac12gt^2 \]
+                    <small>\(g\) = percepatan gravitasi (m/s²); \(h_0\) = ketinggian awal (m)</small>
+                </div>
+                <p>Laju sesaat dan arahnya:</p>
+                <div class="equation">\[ v=\sqrt{v_x^2+v_y^2} \qquad \tan\alpha=\frac{v_y}{v_x} \]</div>
+                <figure class="topic-figure"><svg viewBox="0 0 360 200" width="360" role="img" aria-label="Penguraian vektor kecepatan"><line x1="40" y1="160" x2="320" y2="160" stroke="#586573" stroke-width="2"/><line x1="40" y1="160" x2="170" y2="60" stroke="#c46b30" stroke-width="3"/><line x1="40" y1="160" x2="170" y2="160" stroke="#3a6ca5" stroke-width="3"/><line x1="170" y1="160" x2="170" y2="60" stroke="#3a6ca5" stroke-width="3" stroke-dasharray="5 4"/><text x="95" y="120" font-size="12" fill="#c46b30">v₀</text><text x="95" y="178" font-size="12" fill="#3a6ca5">v₀ cos θ</text><text x="176" y="115" font-size="12" fill="#3a6ca5">v₀ sin θ</text><text x="68" y="150" font-size="12" fill="#24384e">θ</text></svg><figcaption>Penguraian kecepatan awal menjadi komponen horizontal dan vertikal.</figcaption></figure>
+                <div class="example-box"><b>Contoh:</b> \(v_0=50\,\text{m/s}\), \(\theta=37^\circ\) (\(\sin37^\circ=0{,}6\), \(\cos37^\circ=0{,}8\)).<br>\(v_{0x}=50\times0{,}8=40\,\text{m/s}\) dan \(v_{0y}=50\times0{,}6=30\,\text{m/s}\).<br>Pada \(t=2\,\text{s}\) (\(g=10\)): \(x=80\,\text{m}\), \(y=30\cdot2-5\cdot4=40\,\text{m}\), \(v_y=30-20=10\,\text{m/s}\).</div>
+            </article>
+
+            <article class="topic-section page-panel" id="topic2">
+                <h2>3. Tinggi Maksimum, Waktu Tempuh, dan Jangkauan</h2>
+                <p>Di titik tertinggi \(v_y=0\), sehingga waktu mencapai puncak dan tinggi maksimumnya adalah:</p>
+                <div class="formula-box">
+                    \[ \boxed{t_p=\frac{v_0\sin\theta}{g}} \qquad \boxed{h_{maks}=h_0+\frac{(v_0\sin\theta)^2}{2g}} \]
+                </div>
+                <p>Untuk peluncuran dari tanah (\(h_0=0\)), waktu tempuh total dan jangkauannya:</p>
+                <div class="formula-box">
+                    \[ \boxed{T=\frac{2v_0\sin\theta}{g}} \qquad \boxed{R=\frac{v_0^2\sin2\theta}{g}} \]
+                    <small>Jika \(h_0>0\): \(T=\dfrac{v_{0y}+\sqrt{v_{0y}^2+2gh_0}}{g}\) dan \(R=v_{0x}T\).</small>
+                </div>
+                <h3>Pengaruh sudut elevasi</h3>
+                <div class="table-wrapper"><table class="mat-table">
+                    <thead><tr><th>Sudut θ</th><th>Tinggi maksimum</th><th>Jangkauan (h₀ = 0)</th></tr></thead>
+                    <tbody>
+                        <tr><td>15° dan 75°</td><td>75° lebih tinggi</td><td>sama besar</td></tr>
+                        <tr><td>30° dan 60°</td><td>60° lebih tinggi</td><td>sama besar</td></tr>
+                        <tr><td>45°</td><td>sedang</td><td><strong>terjauh</strong></td></tr>
+                        <tr><td>90°</td><td>paling tinggi</td><td>nol (jatuh vertikal)</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Jangkauan sama untuk dua sudut yang saling berkomplemen (\(\theta\) dan \(90^\circ-\theta\)) karena \(\sin2\theta=\sin(180^\circ-2\theta)\). Jangkauan maksimum terjadi pada \(\theta=45^\circ\).</p>
+                <p>Mengubah \(v_0\) menjadi dua kali membuat \(h_{maks}\), \(R\) menjadi 4 kali dan \(T\) menjadi 2 kali. Gravitasi yang lebih kecil (misalnya di Bulan) membuat proyektil melayang lebih tinggi, lebih lama, dan lebih jauh.</p>
+                <div class="example-box"><b>Contoh:</b> \(v_0=20\,\text{m/s}\), \(\theta=30^\circ\), \(g=10\).<br>\(v_{0y}=10\,\text{m/s}\): \(h_{maks}=\frac{100}{20}=5\,\text{m}\), \(T=\frac{2\cdot10}{10}=2\,\text{s}\).<br>\(R=\frac{400\cdot\sin60^\circ}{10}=20\sqrt3\approx34{,}6\,\text{m}\).</div>
+            </article>
+
+            <article class="topic-section page-panel" id="topic3">
+                <h2>4. Peluncuran Horizontal dari Ketinggian</h2>
+                <p>Pada peluncuran mendatar dari ketinggian \(h\), sudut elevasi \(\theta=0^\circ\) sehingga \(v_{0y}=0\). Arah vertikal menjadi jatuh bebas, sedangkan arah horizontal tetap GLB.</p>
+                <div class="formula-box">
+                    \[ \boxed{t=\sqrt{\frac{2h}{g}}} \qquad \boxed{x=v_0\,t} \qquad \boxed{v_y=gt} \]
+                    <small>Laju saat mendarat: \(v=\sqrt{v_0^2+(gt)^2}\)</small>
+                </div>
+                <p>Waktu jatuh hanya bergantung pada ketinggian dan gravitasi, <strong>tidak bergantung pada kecepatan mendatar</strong>. Dua benda, satu dijatuhkan dan satu ditembakkan mendatar dari ketinggian sama, mendarat bersamaan.</p>
+                <figure class="topic-figure"><svg viewBox="0 0 360 200" width="360" role="img" aria-label="Peluncuran horizontal"><line x1="20" y1="170" x2="345" y2="170" stroke="#586573" stroke-width="2"/><rect x="20" y="40" width="30" height="130" fill="#cdd5de"/><path d="M50 40 Q200 40 300 170" fill="none" stroke="#3a6ca5" stroke-width="3"/><circle cx="50" cy="40" r="5" fill="#24384e"/><text x="58" y="30" font-size="12" fill="#24384e">v₀ (mendatar)</text><text x="5" y="108" font-size="12" fill="#c46b30">h</text><text x="290" y="188" font-size="12" fill="#c46b30">x</text></svg><figcaption>Peluncuran horizontal dari tebing setinggi h.</figcaption></figure>
+                <div class="example-box"><b>Contoh:</b> Benda ditembakkan mendatar \(v_0=30\,\text{m/s}\) dari ketinggian \(80\,\text{m}\) (\(g=10\)).<br>\(t=\sqrt{160/10}=4\,\text{s}\), \(x=30\times4=120\,\text{m}\), \(v_y=40\,\text{m/s}\), \(v=\sqrt{30^2+40^2}=50\,\text{m/s}\).</div>
+            </article>
+
+            <div class="topic-nav">
+                <button class="ghost" id="prevTopic">← Sebelumnya</button>
+                <button id="nextTopic">Selanjutnya →</button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/pencapaian.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+(function () {
+    const tabs = document.querySelectorAll(".topic-tab");
+    const secs = document.querySelectorAll(".topic-section");
+    const prev = document.getElementById("prevTopic");
+    const next = document.getElementById("nextTopic");
+
+    let cur = 0;
+
+    try {
+        cur = Math.min(
+            Math.max(
+                parseInt(localStorage.getItem("virtualLabParabolaMateriTab")) || 0,
+                0
+            ),
+            secs.length - 1
+        );
+    } catch (e) {}
+
+    function show(i) {
+        cur = i;
+
+        tabs.forEach((tab, index) => {
+            tab.classList.toggle("active", index === i);
+        });
+
+        secs.forEach((section, index) => {
+            section.classList.toggle("active", index === i);
+        });
+
+        prev.disabled = i === 0;
+        next.disabled = i === secs.length - 1;
+
+        try {
+            localStorage.setItem("virtualLabParabolaMateriTab", i);
+        } catch (e) {}
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        // Render ulang persamaan pada bagian yang baru dibuka
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([secs[i]]).catch(function (err) {
+                console.error("MathJax error:", err);
+            });
+        }
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => show(index));
+    });
+
+    prev.addEventListener("click", () => {
+        if (cur > 0) show(cur - 1);
+    });
+
+    next.addEventListener("click", () => {
+        if (cur < secs.length - 1) show(cur + 1);
+    });
+
+    show(cur);
+})();
+</script>
+
+<script>
+(function () {
+    document.querySelectorAll(".yt-frame[data-yt]").forEach(function (box) {
+        var frame = document.createElement("iframe");
+
+        frame.src = "https://www.youtube-nocookie.com/embed/" +
+            encodeURIComponent(box.dataset.yt) + "?rel=0";
+        frame.title = box.dataset.title || "Video pembelajaran";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.allowFullscreen = true;
+
+        box.appendChild(frame);
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "virtual-lab-gerak-parabola",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratorium virtual fisika SMA: gerak parabola",
+  "scripts": {
+    "dev": "npx serve public",
+    "deploy": "npx wrangler deploy"
+  }
+}

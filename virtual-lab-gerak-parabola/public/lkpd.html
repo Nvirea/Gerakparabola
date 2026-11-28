@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24384e">
+  <meta name="description" content="E-LKPD Virtual Lab Gerak Parabola untuk pembelajaran Fisika SMA dengan model Guided Inquiry.">
+
+  <title>LKPD Digital | Virtual Lab Gerak Parabola</title>
+
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-content {
+      width: 100%;
+      max-width: 1400px;
+      padding: 30px;
+      margin: auto;
+      min-width: 0;
+    }
+
+    .lkpd-wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .lkpd-hero {
+      background: linear-gradient(120deg, #24384e, #325782);
+      color: white;
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .lkpd-hero h1 {
+      font-size: 25px;
+      margin: 0 0 12px;
+      color: white;
+    }
+
+    .lkpd-hero p {
+      color: #e0eaf6;
+      line-height: 1.7;
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .lkpd-section {
+      background: white;
+      border: 1px solid #e7ecf2;
+      border-radius: 13px;
+      padding: 25px;
+      margin-bottom: 20px;
+      min-width: 0;
+    }
+
+    .lkpd-section h2 {
+      font-size: 19px;
+      color: #28415e;
+      margin: 0 0 16px;
+    }
+
+    .lkpd-section h3 {
+      font-size: 15px;
+      color: #304256;
+      margin: 22px 0 10px;
+    }
+
+    .lkpd-section p,
+    .lkpd-section li {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #4a545f;
+    }
+
+    .lkpd-section ol,
+    .lkpd-section ul {
+      padding-left: 22px;
+    }
+
+    .lkpd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lkpd-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #3c4856;
+    }
+
+    .lkpd-field input,
+    .lkpd-field textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #dbe3ec;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #273443;
+      background: white;
+    }
+
+    .lkpd-field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .lkpd-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .lkpd-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .lkpd-table th {
+      background: #28415e;
+      color: white;
+      padding: 11px;
+      text-align: center;
+      border: 1px solid #dbe3ec;
+    }
+
+    .lkpd-table td {
+      border: 1px solid #dbe3ec;
+      padding: 10px;
+      text-align: center;
+      color: #4a545f;
+    }
+
+    .lkpd-table tbody tr:nth-child(even) {
+      background: #fffaf6;
+    }
+
+    .lkpd-note {
+      background: #fff6f0;
+      border-left: 4px solid #d67c40;
+      padding: 13px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #3f4e60;
+    }
+
+    .formula {
+      background: #fffaf6;
+      text-align: center;
+      padding: 17px;
+      border-radius: 9px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #28415e;
+      margin: 12px 0;
+    }
+
+    .question {
+      padding: 14px 0;
+      border-bottom: 1px solid #ecf0f4;
+    }
+
+    .question p {
+      font-weight: 600;
+      color: #3c4856;
+      margin-bottom: 8px;
+    }
+
+    .question textarea {
+      width: 100%;
+      min-height: 75px;
+      border: 1px solid #dbe3ec;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .lkpd-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .lkpd-btn {
+      display: inline-block;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .lkpd-primary {
+      background: #3a6ca5;
+      color: white;
+    }
+
+    .lkpd-secondary {
+      background: #e9eff5;
+      color: #334152;
+    }
+
+    .lkpd-danger {
+      background: #fff0e6;
+      color: #c46b30;
+    }
+
+    .lkpd-status {
+      font-size: 12px;
+      color: #3a6ca5;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .page-content {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page-content {
+        padding: 17px;
+      }
+
+      .lkpd-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lkpd-section {
+        padding: 17px;
+      }
+
+      .lkpd-hero {
+        padding: 22px;
+      }
+
+      .lkpd-hero h1 {
+        font-size: 21px;
+      }
+    }
+
+    @media print {
+      .sidebar,
+      .topbar,
+      .lkpd-actions,
+      .menu-toggle {
+        display: none !important;
+      }
+
+      .app-container {
+        display: block;
+      }
+
+      .main-content {
+        width: 100%;
+        margin-left: 0;
+        background: white;
+      }
+
+      .page-content {
+        padding: 0;
+      }
+
+      .lkpd-section {
+        break-inside: avoid;
+        border: 1px solid #aaaaaa;
+        box-shadow: none;
+      }
+
+      .lkpd-hero {
+        background: #28415e !important;
+        color: white !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      input,
+      textarea {
+        color: black !important;
+      }
+    }
+
+    /* ===== TAMPILAN LKPD YANG LEBIH MENARIK ===== */
+    .lkpd-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(120deg, #24384e 0%, #325782 60%, #3a6ca5 100%);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(30, 44, 59, 0.18);
+    }
+
+    .lkpd-hero::before {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .lkpd-hero::after {
+      content: "";
+      position: absolute;
+      left: -40px;
+      bottom: -90px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-text,
+    .hero-spring {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .lkpd-hero h1 {
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-chips span {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .hero-spring {
+      flex: none;
+      width: 110px;
+      height: auto;
+    }
+
+    .journey {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 8px;
+      scroll-snap-type: x proximity;
+    }
+
+    .journey a {
+      flex: none;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d6e0ec;
+      border-radius: 999px;
+      padding: 7px 14px 7px 8px;
+      text-decoration: none;
+      color: #273443;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .journey a b {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #3a6ca5;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .journey a:hover {
+      border-color: #3a6ca5;
+      background: #eff4fa;
+      transform: translateY(-2px);
+    }
+
+    .lkpd-section {
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(29, 44, 62, 0.05);
+    }
+
+    .lkpd-section > h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #e9eef4;
+    }
+
+    .sec-icon {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #e6eef7;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .act-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0 14px;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #ebf1f8, #ffffff);
+      border-left: 5px solid #3a6ca5;
+      border-radius: 12px;
+      scroll-margin-top: 16px;
+    }
+
+    .lkpd-section > .act-head:first-child {
+      margin-top: 0;
+    }
+
+    .lkpd-section .act-head h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #24384e;
+    }
+
+    .act-head small {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3a6ca5;
+    }
+
+    .act-icon {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #3a6ca5;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .lkpd-section h3.mini-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .lkpd-section h3.mini-h::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: #3a6ca5;
+    }
+
+    /* daftar bernomor */
+    .lkpd-section ol {
+      list-style: none;
+      counter-reset: item;
+      padding-left: 0;
+    }
+
+    .lkpd-section ol > li {
+      counter-increment: item;
+      position: relative;
+      padding: 8px 0 8px 38px;
+    }
+
+    .lkpd-section ol > li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e6eef7;
+      color: #285283;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* persamaan */
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .eq-card {
+      background: linear-gradient(160deg, #fffaf6, #e6eef7);
+      border: 1px solid #cfdceb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .eq-title {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #285283;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .eq-math {
+      margin: 8px 0 4px;
+      font-size: 19px;
+      color: #24384e;
+      overflow-x: auto;
+    }
+
+    .eq-card small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #626b76;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* kartu variabel */
+    .var-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .var-card {
+      background: #ffffff;
+      border: 1px solid #d6e0ec;
+      border-top: 4px solid var(--c);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .var-card .var-ic {
+      font-size: 22px;
+    }
+
+    .var-card b {
+      display: block;
+      margin: 6px 0 4px;
+      font-size: 13.5px;
+      color: #24384e;
+    }
+
+    .lkpd-section .var-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* tips dan gambar */
+    .tip {
+      display: flex;
+      gap: 12px;
+      background: #fff8e6;
+      border: 1px solid #f2dfa8;
+      border-left: 5px solid #e0a82e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #5a4a1b;
+    }
+
+    .tip-icon {
+      font-size: 20px;
+    }
+
+    .lkpd-figure {
+      margin: 16px auto;
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .lkpd-figure svg {
+      width: 100%;
+      height: auto;
+      background: #fafcf8;
+      border: 1px solid #dbe3ed;
+      border-radius: 12px;
+    }
+
+    .lkpd-figure figcaption {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #78838f;
+    }
+
+    /* pertanyaan dan isian */
+    .question {
+      background: #fafcf8;
+      border: 1px solid #e0e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+
+    .question p {
+      margin-top: 0;
+    }
+
+    .lkpd-field textarea,
+    .lkpd-field input,
+    .question textarea {
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    .lkpd-field textarea:focus,
+    .lkpd-field input:focus,
+    .question textarea:focus {
+      outline: none;
+      border-color: #3a6ca5;
+      box-shadow: 0 0 0 3px rgba(46, 89, 138, 0.18);
+    }
+
+    .lkpd-table th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    .lkpd-table th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .formula {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .eq-grid,
+      .var-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lkpd-hero {
+        padding: 22px;
+      }
+
+      .lkpd-hero h1 {
+        font-size: 21px;
+      }
+
+      .hero-spring {
+        width: 64px;
+      }
+
+      .act-head {
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .act-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+      }
+    }
+
+    @media print {
+      .journey,
+      .hero-spring {
+        display: none !important;
+      }
+
+      .act-head,
+      .eq-card,
+      .var-card,
+      .lkpd-figure,
+      .question {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="js/auth.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <aside class="sidebar" id="sidebar"></aside>
+  <script src="js/sidebar.js"></script>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button id="menuToggle" class="menu-toggle" type="button">☰</button>
+
+      <div class="breadcrumb">
+        VIRTUAL LAB / <strong>LKPD Digital</strong>
+      </div>
+
+      <div class="profile">
+        <div class="profile-avatar">S</div>
+        <div>
+          <strong>Peserta Didik</strong>
+          <small>Siswa Fisika SMA</small>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="lkpd-wrap">
+
+        <div class="ach" data-ach="lkpd"></div>
+
+        <!-- JUDUL LKPD -->
+        <section class="lkpd-hero">
+          <div class="hero-text">
+            <span class="hero-tag">E-LKPD · FISIKA SMA</span>
+            <h1>LEMBAR KERJA PESERTA DIDIK DIGITAL</h1>
+            <p><b>VIRTUAL LAB: GERAK PARABOLA</b></p>
+            <p>Penyelidikan Pengaruh Kecepatan Awal, Sudut Elevasi, dan Gravitasi terhadap Lintasan Proyektil</p>
+            <div class="hero-chips">
+              <span>🔍 Guided Inquiry (Inkuiri Terbimbing)</span>
+              <span>🎓 Fase F / Kelas XI</span>
+              <span>⏱ 3 JP (135 menit)</span>
+            </div>
+          </div>
+          <svg class="hero-spring" viewBox="0 0 100 170" aria-hidden="true">
+            <line x1="8" y1="150" x2="92" y2="150" stroke="#d2ddeb" stroke-width="5" stroke-linecap="round"/>
+            <path d="M12 150 Q50 -20 88 150" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+            <circle cx="50" cy="65" r="9" fill="#f2c94c"/>
+          </svg>
+        </section>
+
+        <nav class="journey" aria-label="Alur kegiatan LKPD">
+          <a href="#kegiatan-1"><b>1</b>Orientasi</a>
+          <a href="#kegiatan-2"><b>2</b>Rumusan masalah</a>
+          <a href="#kegiatan-3"><b>3</b>Hipotesis</a>
+          <a href="#kegiatan-4"><b>4</b>Penyelidikan</a>
+          <a href="#kegiatan-5"><b>5</b>Data</a>
+          <a href="#kegiatan-6"><b>6</b>Analisis</a>
+          <a href="#kegiatan-7"><b>7</b>Kesimpulan</a>
+          <a href="#kegiatan-8"><b>8</b>Komunikasi</a>
+          <a href="#refleksi"><b>★</b>Refleksi</a>
+        </nav>
+
+        <!-- IDENTITAS PESERTA DIDIK -->
+        <section class="lkpd-section">
+          <h2><span class="sec-icon">🧑‍🎓</span>Identitas Peserta Didik</h2>
+
+          <div class="lkpd-grid">
+
+            <div class="lkpd-field">
+              <label for="studentName">Nama</label>
+              <input id="studentName" data-save>
+            </div>
+
+            <div class="lkpd-field">
+              <label for="studentClass">Kelas</label>
+              <input id="studentClass" data-save>
+            </div>
+
+            <div class="lkpd-field">
+              <label for="studentGroup">Kelompok</label>
+              <input id="studentGroup" data-save>
+            </div>
+
+            <div class="lkpd-field">
+              <label for="experimentDate">Tanggal praktikum</label>
+              <input id="experimentDate" type="date" data-save>
+            </div>
+
+          </div>
+
+          <div class="lkpd-field" style="margin-top:14px">
+            <label for="groupMembers">Anggota kelompok</label>
+            <textarea
+              id="groupMembers"
+              data-save
+              placeholder="Masukkan nama anggota kelompok">
+            </textarea>
+          </div>
+        </section>
+
+        <!-- A. IDENTITAS E-LKPD -->
+        <section class="lkpd-section">
+          <h2><span class="sec-icon">📋</span>A. Identitas E-LKPD</h2>
+          <div class="lkpd-table-wrap">
+            <table class="lkpd-table">
+              <tr><th>Komponen</th><th>Keterangan</th></tr>
+              <tr><td>Satuan pendidikan</td><td>SMA/MA</td></tr>
+              <tr><td>Mata pelajaran</td><td>Fisika</td></tr>
+              <tr><td>Fase/Kelas</td><td>F / XI</td></tr>
+              <tr><td>Materi</td><td>Gerak Parabola</td></tr>
+              <tr><td>Submateri</td><td>Komponen kecepatan, tinggi maksimum, waktu tempuh, dan jangkauan proyektil</td></tr>
+              <tr><td>Model pembelajaran</td><td>Guided Inquiry (Inkuiri Terbimbing)</td></tr>
+              <tr><td>Media pembelajaran</td><td>Website Virtual Lab: Gerak Parabola</td></tr>
+              <tr><td>Alokasi waktu</td><td>3 JP (135 menit)</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="lkpd-section">
+          <h2><span class="sec-icon">🎯</span>B. Capaian Pembelajaran</h2>
+          <p>Pada akhir Fase F, peserta didik mampu menganalisis hubungan gerak dan gaya serta pemanfaatannya untuk menjelaskan fenomena alam. Pada kegiatan ini pembelajaran difokuskan pada penyelidikan gerak parabola sebagai perpaduan gerak lurus beraturan dan gerak lurus berubah beraturan.</p>
+          <h2 style="margin-top:26px"><span class="sec-icon">🏁</span>C. Tujuan Pembelajaran</h2>
+          <ol>
+            <li>Mengidentifikasi contoh gerak parabola dalam kehidupan sehari-hari dan menguraikannya menjadi gerak horizontal dan vertikal.</li>
+            <li>Merumuskan hipotesis mengenai pengaruh sudut elevasi dan kecepatan awal terhadap tinggi maksimum dan jangkauan.</li>
+            <li>Melakukan penyelidikan virtual dengan memvariasikan kecepatan awal, sudut elevasi, ketinggian awal, dan gravitasi.</li>
+            <li>Menganalisis data waktu tempuh, tinggi maksimum, dan jangkauan serta menginterpretasikan grafik hasil simulasi.</li>
+            <li>Menarik kesimpulan dan mengomunikasikan hasil penyelidikan.</li>
+          </ol>
+        </section>
+
+        <section class="lkpd-section">
+          <h2><span class="sec-icon">🧭</span>D. Petunjuk Penggunaan Website</h2>
+          <ol>
+            <li>Buka website Virtual Lab: Gerak Parabola melalui perangkat yang digunakan.</li>
+            <li>Isi identitas peserta didik dan kelompok pada halaman E-LKPD.</li>
+            <li>Pelajari materi gerak parabola pada halaman Materi Pembelajaran.</li>
+            <li>Masuk ke Virtual Laboratory dan pilih lokasi (gravitasi).</li>
+            <li>Atur kecepatan awal, sudut elevasi, dan ketinggian awal, lalu tekan Tembakkan.</li>
+            <li>Amati lintasan, vektor kecepatan, dan hasil perhitungan, lalu tekan Simpan Pengamatan.</li>
+            <li>Ulangi dengan variasi sudut, kecepatan awal, atau gravitasi.</li>
+            <li>Amati tabel hasil pengamatan dan grafik yang diperbarui oleh sistem.</li>
+            <li>Jawab pertanyaan penyelidikan, analisis, kesimpulan, dan refleksi pada kolom digital.</li>
+          </ol>
+          <div class="lkpd-note">
+            <b>Ketentuan penyelidikan</b>
+            <ul>
+              <li>Ubah hanya satu variabel bebas dalam satu rangkaian percobaan.</li>
+              <li>Gunakan minimal lima sudut berbeda (misalnya 15°, 30°, 45°, 60°, 75°).</li>
+              <li>Hambatan udara diabaikan pada simulasi.</li>
+              <li>Seluruh data direkam dan disimpan otomatis oleh sistem; tidak perlu mencatat manual.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- E. KEGIATAN PENYELIDIKAN -->
+        <section class="lkpd-section">
+          <h2><span class="sec-icon">🔬</span>E. Kegiatan Penyelidikan</h2>
+
+          <div class="act-head" id="kegiatan-1"><span class="act-icon">🔭</span><div><small>Tahap 1 · Orientasi</small><h3>Kegiatan 1 – Orientasi dan Identifikasi Fenomena</h3></div></div>
+          <p>Pernahkah kalian melihat bola ditendang, lemparan lembing, atau air mancur? Benda-benda tersebut bergerak membentuk lintasan melengkung seperti parabola. Gerak ini dapat diuraikan menjadi gerak mendatar dan gerak vertikal.</p>
+          <p><b>Pertanyaan pemantik:</b></p>
+          <ol>
+            <li>Mengapa lintasan bola yang ditendang berbentuk melengkung?</li>
+            <li>Apa yang terjadi pada kecepatan mendatar dan kecepatan vertikal selama bola melayang?</li>
+            <li>Bagaimana sudut tendangan memengaruhi seberapa jauh dan seberapa tinggi bola melayang?</li>
+            <li>Apakah lintasan bola sama jika ditendang di Bumi dan di Bulan?</li>
+          </ol>
+          <div class="lkpd-field">
+            <label for="orientationAnswer">Jawaban hasil diskusi</label>
+            <textarea id="orientationAnswer" data-save></textarea>
+          </div>
+
+          <div class="act-head" id="kegiatan-2"><span class="act-icon">❓</span><div><small>Tahap 2 · Rumusan masalah</small><h3>Kegiatan 2 – Merumuskan Masalah</h3></div></div>
+          <p><b>Pertanyaan penyelidikan utama:</b> Bagaimana pengaruh sudut elevasi, kecepatan awal, dan gravitasi terhadap tinggi maksimum, waktu tempuh, dan jangkauan proyektil?</p>
+          <div class="lkpd-field">
+            <label for="problemStatement">Rumusan permasalahan penyelidikan kelompok</label>
+            <textarea id="problemStatement" data-save></textarea>
+          </div>
+
+          <div class="act-head" id="kegiatan-3"><span class="act-icon">💡</span><div><small>Tahap 3 · Hipotesis</small><h3>Kegiatan 3 – Merumuskan Hipotesis</h3></div></div>
+          <div class="tip"><span class="tip-icon">💡</span><div><b>Tips:</b> hipotesis yang baik dapat diuji dengan data, misalnya “jika sudut elevasi diperbesar, maka …”.</div></div>
+          <p>Sebelum memulai simulasi, buatlah dugaan sementara berdasarkan pengetahuan awal kelompok.</p>
+          <ol>
+            <li>Bagaimana pengaruh sudut elevasi terhadap tinggi maksimum dan jangkauan?</li>
+            <li>Pada sudut berapa jangkauan terjauh diperoleh?</li>
+            <li>Bagaimana pengaruh gravitasi yang lebih kecil terhadap lintasan proyektil?</li>
+          </ol>
+          <div class="lkpd-field">
+            <label for="hypothesis">Hipotesis kelompok</label>
+            <textarea id="hypothesis" data-save></textarea>
+          </div>
+
+          <div class="act-head" id="kegiatan-4"><span class="act-icon">🧪</span><div><small>Tahap 4 · Penyelidikan</small><h3>Kegiatan 4 – Melakukan Penyelidikan Virtual</h3></div></div>
+          <p>Pelaksanaan kegiatan 4 dilakukan pada halaman Virtual Laboratory. Ikuti prosedur percobaan, variasikan parameter, dan simpan setiap pengamatan.</p>
+          <div class="lkpd-actions">
+            <a href="simulasi.html#kegiatan4" class="lkpd-btn lkpd-primary">Buka Kegiatan 4 di Virtual Laboratory</a>
+          </div>
+          <div class="lkpd-note">
+            <b>Empat lokasi pada website:</b> Bumi (10 m/s²), Bulan (1,6 m/s²), Mars (3,7 m/s²), dan Jupiter (24,8 m/s²). Lakukan pengujian sudut 15° sampai 75° dengan kecepatan awal tetap, lalu bandingkan minimal dua lokasi.
+          </div>
+          <h3 class="mini-h">Variabel Percobaan</h3>
+          <div class="var-grid">
+            <div class="var-card" style="--c:#3a6ca5"><span class="var-ic">🎚️</span><b>Variabel bebas</b><p>Sudut elevasi (atau kecepatan awal / gravitasi)</p></div>
+            <div class="var-card" style="--c:#d67c40"><span class="var-ic">📏</span><b>Variabel terikat</b><p>Waktu tempuh, tinggi maksimum, dan jangkauan</p></div>
+            <div class="var-card" style="--c:#e0a82e"><span class="var-ic">🔒</span><b>Variabel kontrol</b><p>Besaran lain yang tidak diubah dan hambatan udara diabaikan</p></div>
+          </div>
+        </section>
+
+        <!-- KEGIATAN 5 -->
+        <section class="lkpd-section">
+          <div class="act-head" id="kegiatan-5"><span class="act-icon">📊</span><div><small>Tahap 5 · Pengumpulan data</small><h3>Kegiatan 5 – Mengamati Data Hasil Percobaan</h3></div></div>
+          <p>Data hasil simulasi ditampilkan pada tabel berikut dan tersimpan otomatis oleh sistem.</p>
+          <div class="lkpd-table-wrap">
+            <table class="lkpd-table">
+              <thead><tr><th>No.</th><th>Lokasi</th><th>v₀ (m/s)</th><th>θ (°)</th><th>h₀ (m)</th><th>Waktu total (s)</th><th>Tinggi maks (m)</th><th>Jangkauan (m)</th></tr></thead>
+              <tbody id="lkpdObservationBody"><tr><td colspan="8">Data pengamatan belum tersedia. Lakukan simulasi terlebih dahulu.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="lkpd-status" id="observationStatus">Data hasil simulasi akan ditampilkan secara otomatis.</p>
+          <h3 class="mini-h">Ringkasan Setiap Lokasi</h3>
+          <div class="lkpd-table-wrap">
+            <table class="lkpd-table">
+              <thead><tr><th>Lokasi</th><th>Jumlah pengujian</th><th>Rata-rata tinggi maks (m)</th><th>Rata-rata jangkauan (m)</th></tr></thead>
+              <tbody id="materialSummaryBody"><tr><td colspan="4">Ringkasan akan muncul setelah data tersedia.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- KEGIATAN 6 -->
+        <section class="lkpd-section">
+          <div class="act-head" id="kegiatan-6"><span class="act-icon">🧮</span><div><small>Tahap 6 · Analisis data</small><h3>Kegiatan 6 – Mengolah dan Menganalisis Data</h3></div></div>
+          <div class="tip"><span class="tip-icon">💡</span><div><b>Tips:</b> uraikan dulu kecepatan awal menjadi \(v_{0x}\) dan \(v_{0y}\), lalu hitung waktu, tinggi, dan jangkauan.</div></div>
+          <p>Gunakan persamaan berikut untuk memahami pengolahan data:</p>
+          <div class="eq-grid">
+            <div class="eq-card"><span class="eq-title">Komponen kecepatan</span><div class="eq-math">\[ v_{0x}=v_0\cos\theta,\quad v_{0y}=v_0\sin\theta \]</div><small>\(\theta\) = sudut elevasi</small></div>
+            <div class="eq-card"><span class="eq-title">Tinggi maksimum</span><div class="eq-math">\[ h_{maks}=h_0+\frac{v_{0y}^2}{2g} \]</div><small>\(h_0\) = ketinggian awal</small></div>
+            <div class="eq-card"><span class="eq-title">Waktu tempuh total</span><div class="eq-math">\[ T=\frac{v_{0y}+\sqrt{v_{0y}^2+2gh_0}}{g} \]</div><small>untuk \(h_0=0\): \(T=\frac{2v_{0y}}{g}\)</small></div>
+            <div class="eq-card"><span class="eq-title">Jangkauan</span><div class="eq-math">\[ R=v_{0x}\,T \]</div><small>untuk \(h_0=0\): \(R=\frac{v_0^2\sin2\theta}{g}\)</small></div>
+          </div>
+          <p>Amati grafik pada Virtual Laboratory. Grafik lintasan (y terhadap x) berbentuk parabola, sedangkan grafik jangkauan terhadap sudut mencapai nilai terbesar pada sudut tertentu.</p>
+          <figure class="lkpd-figure">
+            <svg viewBox="0 0 400 260" role="img" aria-label="Contoh lintasan parabola">
+              <line x1="50" y1="215" x2="375" y2="215" stroke="#4a545f" stroke-width="2"/>
+              <line x1="50" y1="215" x2="50" y2="18" stroke="#4a545f" stroke-width="2"/>
+              <path d="M50 215 Q200 -40 350 215" fill="none" stroke="#3a6ca5" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="200" y1="87" x2="200" y2="215" stroke="#d67c40" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <circle cx="200" cy="87" r="5" fill="#24384e"/>
+              <text x="208" y="82" font-size="13" fill="#d67c40" font-family="Arial, sans-serif">h maks</text>
+              <text x="350" y="234" text-anchor="middle" font-size="13" fill="#d67c40" font-family="Arial, sans-serif" font-style="italic">R</text>
+              <text x="212" y="252" text-anchor="middle" font-size="12" fill="#4a545f" font-family="Arial, sans-serif">Jarak mendatar x</text>
+              <text x="14" y="120" text-anchor="middle" font-size="12" fill="#4a545f" font-family="Arial, sans-serif" transform="rotate(-90 14 120)">Tinggi y</text>
+            </svg>
+            <figcaption>Ilustrasi: lintasan parabola dengan tinggi maksimum dan jangkauan (R).</figcaption>
+          </figure>
+          <div class="lkpd-actions"><a href="simulasi.html#grafik" class="lkpd-btn lkpd-secondary">Lihat Grafik Hasil Simulasi</a></div>
+          <h3 class="mini-h">Pertanyaan Analisis</h3>
+          <div class="question">
+            <p>1. Bagaimana hubungan antara sudut elevasi dan tinggi maksimum proyektil?</p>
+            <textarea id="analysis1" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>2. Bagaimana hubungan antara sudut elevasi dan jangkauan? Pada sudut berapa jangkauan paling jauh?</p>
+            <textarea id="analysis2" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>3. Bandingkan jangkauan pada sudut 30° dan 60° (v₀ dan h₀ sama). Apa yang kamu temukan dan mengapa?</p>
+            <textarea id="analysis3" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>4. Bagaimana pengaruh kecepatan awal terhadap waktu tempuh, tinggi maksimum, dan jangkauan?</p>
+            <textarea id="analysis4" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>5. Bagaimana pengaruh ketinggian awal (h₀) terhadap waktu tempuh dan jangkauan?</p>
+            <textarea id="analysis5" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>6. Bandingkan lintasan di Bumi, Bulan, Mars, dan Jupiter dengan v₀ dan θ yang sama. Jelaskan perbedaannya.</p>
+            <textarea id="analysis6" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>7. Mengapa grafik lintasan berbentuk parabola? Jelaskan berdasarkan gerak horizontal (GLB) dan vertikal (GLBB).</p>
+            <textarea id="analysis7" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>8. Apakah hasil penyelidikan sesuai dengan hipotesis awal kelompok? Berikan alasan berdasarkan data.</p>
+            <textarea id="analysis8" data-save></textarea>
+          </div>
+        </section>
+
+        <!-- KEGIATAN 7 -->
+        <section class="lkpd-section">
+          <div class="act-head" id="kegiatan-7"><span class="act-icon">✅</span><div><small>Tahap 7 · Kesimpulan</small><h3>Kegiatan 7 – Menarik Kesimpulan</h3></div></div>
+          <div class="tip"><span class="tip-icon">💡</span><div><b>Tips:</b> kesimpulan harus menjawab rumusan masalah pada Kegiatan 2 dan didukung data percobaan.</div></div>
+          <p>Berdasarkan hasil pengamatan, pengolahan data, dan analisis, susun kesimpulan kelompok.</p>
+          <div class="question">
+            <p>1. Bagaimana pengaruh sudut elevasi terhadap tinggi maksimum dan jangkauan?</p>
+            <textarea id="conclusion1" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>2. Pada sudut berapa jangkauan terjauh diperoleh (h₀ = 0), dan apa yang terjadi pada sudut yang saling berkomplemen?</p>
+            <textarea id="conclusion2" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>3. Bagaimana pengaruh kecepatan awal terhadap waktu tempuh dan jangkauan?</p>
+            <textarea id="conclusion3" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>4. Bagaimana pengaruh percepatan gravitasi terhadap lintasan proyektil?</p>
+            <textarea id="conclusion4" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>5. Apakah hasil percobaan mendukung hipotesis awal kelompok?</p>
+            <textarea id="conclusion5" data-save></textarea>
+          </div>
+        </section>
+
+        <!-- KEGIATAN 8 -->
+        <section class="lkpd-section">
+          <div class="act-head" id="kegiatan-8"><span class="act-icon">🎤</span><div><small>Tahap 8 · Komunikasi</small><h3>Kegiatan 8 – Mengomunikasikan Hasil Penyelidikan</h3></div></div>
+          <p>Presentasikan hasil praktikum kelompok dengan memperhatikan hal-hal berikut:</p>
+          <ul>
+            <li>Menjelaskan tujuan dan prosedur penyelidikan.</li>
+            <li>Menunjukkan data pengamatan dari berbagai sudut, kecepatan awal, dan lokasi.</li>
+            <li>Menjelaskan perhitungan komponen kecepatan, tinggi maksimum, waktu tempuh, dan jangkauan.</li>
+            <li>Menampilkan dan menginterpretasikan grafik lintasan serta grafik jangkauan terhadap sudut.</li>
+            <li>Menyampaikan kesimpulan berdasarkan hasil penyelidikan.</li>
+          </ul>
+        </section>
+
+        <!-- REFLEKSI -->
+        <section class="lkpd-section">
+          <h2 id="refleksi"><span class="sec-icon">💭</span>G. Refleksi Individu</h2>
+          <p>Jawablah pertanyaan refleksi berikut secara individu.</p>
+          <div class="question">
+            <p>1. Apa pengetahuan baru yang kalian peroleh setelah melakukan praktikum virtual?</p>
+            <textarea id="reflection1" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>2. Bagaimana visualisasi lintasan dan vektor kecepatan membantu kalian memahami gerak parabola?</p>
+            <textarea id="reflection2" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>3. Contoh gerak parabola apa dalam kehidupan sehari-hari yang kini dapat kalian jelaskan dengan konsep ini?</p>
+            <textarea id="reflection3" data-save></textarea>
+          </div>
+          <div class="question">
+            <p>4. Apakah Virtual Lab membantu kalian memahami gerak parabola? Jelaskan alasannya.</p>
+            <textarea id="reflection4" data-save></textarea>
+          </div>
+        </section>
+
+        <!-- TOMBOL -->
+        <div class="lkpd-actions">
+          <button
+            type="button"
+            class="lkpd-btn lkpd-primary"
+            id="printLKPD">
+            Cetak / Simpan PDF
+          </button>
+
+          <button
+            type="button"
+            class="lkpd-btn lkpd-secondary"
+            id="refreshLKPD">
+            Perbarui Data Pengamatan
+          </button>
+
+          <button
+            type="button"
+            class="lkpd-btn lkpd-danger"
+            id="clearAnswers">
+            Hapus Jawaban LKPD
+          </button>
+        </div>
+
+        <p class="lkpd-status" id="saveStatus">
+          Identitas dan jawaban tersimpan otomatis pada perangkat ini.
+        </p>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/pencapaian.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lkpd.js"></script>
+
+</body>
+</html>

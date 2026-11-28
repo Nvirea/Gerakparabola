@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#24384e">
+    <meta name="description" content="Virtual Lab Elastisitas: media pembelajaran fisika SMA untuk Hukum Hooke, tegangan, regangan, dan Modulus Young.">
+
+    <title>VIRTUAL LAB: GERAK PARABOLA</title>
+
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf6;
+            color: #273443;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* HALAMAN UTAMA */
+        .simulation-page {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 24px 32px 40px;
+        }
+
+        .simulation-header {
+            margin-bottom: 22px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #3a6ca5;
+            text-decoration: none;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #285283;
+        }
+
+        .simulation-header h1 {
+            font-size: clamp(25px, 2.2vw, 34px);
+            margin: 0 0 8px;
+            color: #24384e;
+        }
+
+        .simulation-header p {
+            color: #78838f;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* SUSUNAN PANEL */
+        .simulation-layout {
+            display: grid;
+            grid-template-columns: 310px minmax(0, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .control-panel,
+        .experiment-panel,
+        .result-panel {
+            background: white;
+            border: 1px solid #e0e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(29, 44, 62, 0.04);
+            min-width: 0;
+        }
+
+        .panel-title {
+            font-size: 19px;
+            color: #24384e;
+            margin: 0 0 22px;
+        }
+
+        /* PANEL KONTROL */
+        .control-group {
+            margin-bottom: 24px;
+        }
+
+        .control-group > label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 11px;
+            color: #273443;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe3ed;
+            border-radius: 9px;
+            background: white;
+            color: #273443;
+            font-size: 14px;
+            outline-color: #3a6ca5;
+        }
+
+        /* PENGATURAN MASSA */
+        .mass-control {
+            margin-bottom: 22px;
+        }
+
+        .mass-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .mass-heading label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .mass-heading strong {
+            color: #3a6ca5;
+            font-size: 20px;
+        }
+
+        #massSlider {
+            width: 100%;
+            accent-color: #3a6ca5;
+            cursor: pointer;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #78838f;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .mass-input-wrapper {
+            margin-top: 20px;
+        }
+
+        .mass-input-wrapper label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .mass-input-wrapper input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbe3ed;
+            border-radius: 9px;
+            font-size: 14px;
+            outline-color: #3a6ca5;
+        }
+
+        /* TOMBOL */
+        .control-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .action-button {
+            border: none;
+            padding: 13px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.96);
+        }
+
+        .start-button {
+            background: #3a6ca5;
+            color: white;
+        }
+
+        .reset-button {
+            background: #ecf1f6;
+            color: #273443;
+        }
+
+        .save-button {
+            background: #24384e;
+            color: white;
+            width: 100%;
+            margin-top: 11px;
+        }
+
+        /* PERSAMAAN */
+        .formula-info {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f1f5fa;
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .formula-info strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #24384e;
+        }
+
+        .note-info {
+            color: #78838f;
+            font-size: 11px;
+            margin-top: 14px;
+            line-height: 1.7;
+        }
+
+        /* AREA SIMULASI */
+        .experiment-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .experiment-stage {
+            width: 100%;
+            flex: 1;
+            min-height: 590px;
+            background: #edf3f9;
+            border-radius: 13px;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        #experimentCanvas {
+            display: block;
+            width: 100%;
+            height: clamp(480px, 65vh, 720px);
+        }
+
+        .simulation-status {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: #e6eef7;
+            border-radius: 9px;
+            color: #3a6ca5;
+            font-size: 13px;
+            min-height: 44px;
+        }
+
+        /* KARTU HASIL */
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-top: 17px;
+        }
+
+        .measurement-card {
+            background: #f4f8fc;
+            padding: 18px;
+            border: 1px solid #e9eef4;
+            border-radius: 11px;
+            min-width: 0;
+        }
+
+        .measurement-card span {
+            display: block;
+            color: #78838f;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .measurement-card h3 {
+            font-size: clamp(17px, 1.5vw, 22px);
+            margin: 0;
+            color: #24384e;
+            overflow-wrap: anywhere;
+        }
+
+        /* TABEL */
+        .data-section {
+            margin-top: 25px;
+        }
+
+        .data-section h2 {
+            font-size: 20px;
+            margin: 0 0 18px;
+            color: #24384e;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .observation-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .observation-table th,
+        .observation-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e7ecf2;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .observation-table th {
+            background: #f1f5fa;
+            color: #273443;
+            font-weight: 700;
+        }
+
+        .observation-table tbody tr:hover {
+            background: #fafcf8;
+        }
+
+        /* TUJUAN PEMBELAJARAN & KEGIATAN 4 */
+        .sim-card {
+            background: white;
+            border: 1px solid #e0e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(29, 44, 62, 0.04);
+            scroll-margin-top: 16px;
+        }
+
+        .sim-card h2 {
+            margin: 0 0 14px;
+            font-size: 19px;
+            color: #24384e;
+        }
+
+        .sim-card p,
+        .sim-card li {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #4a545f;
+        }
+
+        .sim-card ol {
+            margin: 6px 0 14px;
+            padding-left: 22px;
+        }
+
+        .sim-card p {
+            margin: 14px 0 4px;
+        }
+
+        .lab-note {
+            background: #fff6f0;
+            border-left: 4px solid #d67c40;
+            padding: 13px 16px;
+            border-radius: 6px;
+            margin: 14px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #3f4e60;
+        }
+
+        .sim-card h3 {
+            font-size: 15px;
+            color: #304256;
+            margin: 22px 0 6px;
+        }
+
+        .lab-question {
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f4;
+        }
+
+        .lab-question p {
+            font-weight: 600;
+            color: #3c4856;
+            margin: 0 0 8px;
+        }
+
+        .lab-question textarea {
+            width: 100%;
+            min-height: 75px;
+            border: 1px solid #dbe3ec;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #273443;
+            resize: vertical;
+        }
+
+        .sim-card .lab-save-status {
+            font-size: 12px;
+            color: #78838f;
+        }
+
+        /* TOMBOL RAKIT & PETUNJUK */
+        .assemble-button {
+            width: 100%;
+            margin-bottom: 10px;
+            background: #e6eef7;
+            color: #285283;
+            border: 1.5px solid #3a6ca5;
+        }
+
+        .step-hint {
+            margin: -4px 0 12px;
+            font-size: 12px;
+            color: #78838f;
+        }
+
+        .action-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .assemble-button.nudge {
+            animation: nudge 0.7s ease 2;
+        }
+
+        @keyframes nudge {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* RUMUS PADA KARTU HASIL */
+        .formula-line {
+            display: block;
+            margin-top: 8px;
+            color: #626b76;
+            font-size: 11.5px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .formula-steps {
+            margin-top: 14px;
+            padding: 16px 18px;
+            background: #f1f5fa;
+            border: 1px solid #e0e8f0;
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #273443;
+        }
+
+        .formula-steps strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #24384e;
+        }
+
+        .formula-steps .eq {
+            display: block;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 14px;
+        }
+
+
+        /* TAHAPAN PERAKITAN */
+        .assembly-steps {
+            list-style: none;
+            margin: 0 0 12px;
+            padding: 0;
+            display: grid;
+            gap: 6px;
+        }
+
+        .assembly-steps li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid #e0e8f0;
+            border-radius: 9px;
+            background: #fafcf8;
+            opacity: 0.6;
+        }
+
+        .assembly-steps li b {
+            display: block;
+            font-size: 13px;
+            color: #273443;
+        }
+
+        .assembly-steps li small {
+            display: block;
+            font-size: 11px;
+            color: #78838f;
+            line-height: 1.4;
+        }
+
+        .step-dot {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #dbe3ed;
+            color: #4a545f;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .assembly-steps li.active {
+            opacity: 1;
+            border-color: #3a6ca5;
+            background: #e6eef7;
+        }
+
+        .assembly-steps li.active .step-dot {
+            background: #3a6ca5;
+            color: #ffffff;
+        }
+
+        .assembly-steps li.done {
+            opacity: 1;
+        }
+
+        .assembly-steps li.done .step-dot {
+            background: #24384e;
+            color: #ffffff;
+            font-size: 0;
+        }
+
+        .assembly-steps li.done .step-dot::before {
+            content: "✓";
+            font-size: 13px;
+        }
+
+        /* RUMUS: PECAHAN DAN LANGKAH */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .frac .num {
+            padding: 0 4px 1px;
+            border-bottom: 1.4px solid currentColor;
+        }
+
+        .frac .den {
+            padding: 1px 4px 0;
+        }
+
+        .formula-info {
+            line-height: 1.5;
+        }
+
+        .formula-group {
+            padding: 9px 0;
+            border-top: 1px solid #dae4ef;
+        }
+
+        .formula-group h4 {
+            margin: 0 0 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #3a6ca5;
+            text-transform: uppercase;
+        }
+
+        .eq-line {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 16px;
+            color: #24384e;
+            padding: 2px 0;
+        }
+
+        .var-legend {
+            width: 100%;
+            margin-top: 6px;
+            border-top: 1px solid #dae4ef;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .var-legend td {
+            padding: 3px 0;
+            color: #4a545f;
+            vertical-align: top;
+        }
+
+        .var-legend td:first-child {
+            width: 38px;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #24384e;
+        }
+
+        .formula-line {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 14px;
+            color: #3c4856;
+        }
+
+        .res {
+            color: #285283;
+        }
+
+        /* menetralkan aturan .measurement-card span untuk elemen rumus */
+        .measurement-card .formula-line span {
+            display: inline;
+            margin: 0;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        .measurement-card .formula-line .frac {
+            display: inline-flex;
+            margin: 0 3px;
+        }
+
+        .measurement-card .formula-line .frac span {
+            display: block;
+        }
+
+        .formula-steps {
+            padding: 16px 18px 8px;
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #dae4ef;
+        }
+
+        .step-no {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #24384e;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-name {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #3a6ca5;
+            margin-bottom: 2px;
+        }
+
+        .formula-steps .eq {
+            font-size: 16px;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+        }
+
+        .steps-empty {
+            display: block;
+            padding: 8px 0 10px;
+            color: #78838f;
+        }
+
+        #experimentCanvas {
+            height: clamp(540px, 75vh, 760px);
+        }
+
+        /* DATA & GRAFIK */
+        .lab-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .lab-section-head h2 {
+            margin: 0 0 6px;
+        }
+
+        .lab-section-head p {
+            margin: 0;
+            color: #78838f;
+            font-size: 13px;
+        }
+
+        .lab-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lab-button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .lab-export {
+            background: #3a6ca5;
+            color: white;
+        }
+
+        .lab-delete {
+            background: #fff0e6;
+            color: #c46b30;
+        }
+
+        .lab-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .lab-stat {
+            background: #f4f8fc;
+            border: 1px solid #e9eef4;
+            border-radius: 11px;
+            padding: 16px 18px;
+        }
+
+        .lab-stat span {
+            color: #78838f;
+            font-size: 12px;
+        }
+
+        .lab-stat h3 {
+            margin: 6px 0 0;
+            color: #24384e;
+            font-size: 22px;
+        }
+
+        #grafik .chart-wrapper {
+            height: 380px;
+        }
+
+        @media (max-width: 600px) {
+            .lab-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .lab-actions {
+                width: 100%;
+            }
+
+            .lab-button {
+                flex: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        /* Sidebar memakai 255px, jadi susunan 2 kolom dipindah ke 1 kolom lebih awal */
+        @media (max-width: 1100px) {
+            .simulation-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 1500px) {
+            .simulation-page {
+                padding-left: 42px;
+                padding-right: 42px;
+            }
+
+            .simulation-layout {
+                grid-template-columns: 340px minmax(0, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .simulation-layout {
+                grid-template-columns: 280px minmax(0, 1fr);
+                gap: 15px;
+            }
+
+            .control-panel,
+            .experiment-panel {
+                padding: 18px;
+            }
+
+            .experiment-stage {
+                min-height: 540px;
+            }
+
+            #experimentCanvas {
+                height: 560px;
+            }
+        }
+
+
+@media (max-width: 760px) {
+    .simulation-page {
+        padding: 15px 12px 25px;
+    }
+
+    .simulation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel {
+        order: 1;
+    }
+
+    .experiment-panel {
+        order: 2;
+        padding: 16px;
+    }
+
+    .experiment-stage {
+        min-height: 600px;
+        padding: 8px;
+    }
+
+    #experimentCanvas {
+        height: 590px;
+    }
+
+    .measurement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .simulation-page {
+        padding: 12px 10px 25px;
+    }
+
+    .experiment-panel {
+        padding: 13px;
+    }
+
+    .experiment-stage {
+        min-height: 590px;
+        padding: 5px;
+    }
+
+    #experimentCanvas {
+        height: 580px;
+    }
+
+    .measurement-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .measurement-card {
+        padding: 12px;
+    }
+
+    .measurement-card h3 {
+        font-size: 16px;
+    }
+
+    .measurement-card span {
+        font-size: 11px;
+    }
+}
+
+        /* TATA LETAK: kontrol & rumus di kiri, visualisasi di kanan (layar lebar) */
+        .simulation-layout {
+            grid-template-rows: auto 1fr;
+        }
+
+        .control-panel {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .formula-panel {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .experiment-panel {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+
+        .formula-panel .formula-info {
+            margin-top: 0;
+        }
+
+        /* Satu kolom (HP/tablet kecil): kontrol -> visualisasi -> rumus perhitungan */
+        @media (min-width: 1001px) and (max-width: 1100px), (max-width: 760px) {
+            .simulation-layout {
+                grid-template-rows: auto;
+            }
+
+            .control-panel,
+            .formula-panel,
+            .experiment-panel {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .control-panel { order: 1; }
+            .experiment-panel { order: 2; }
+            .formula-panel { order: 3; }
+        }
+
+        /* HP dimiringkan (landscape): pengaturan & visualisasi sebelahan */
+        @media (max-width: 760px) and (min-width: 600px) and (orientation: landscape) {
+            .simulation-layout {
+                grid-template-columns: 240px minmax(0, 1fr);
+                grid-template-rows: auto 1fr;
+            }
+
+            .control-panel {
+                grid-column: 1;
+                grid-row: 1;
+                order: 0;
+            }
+
+            .formula-panel {
+                grid-column: 1;
+                grid-row: 2;
+                order: 0;
+            }
+
+            .experiment-panel {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                order: 0;
+            }
+        }
+
+            .rng{width:100%;accent-color:#3a6ca5;cursor:pointer}
+        .chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin-bottom:8px}
+        .formula-line{display:block}
+    </style>
+    <script src="js/auth.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+<aside class="sidebar" id="sidebar"></aside>
+<script src="js/sidebar.js"></script>
+
+<main class="main-content">
+
+<header class="topbar">
+    <button id="menuToggle" class="menu-toggle" type="button">☰</button>
+    <div class="breadcrumb">VIRTUAL LAB / <strong>Virtual Laboratory</strong></div>
+    <div class="profile">
+        <div class="profile-avatar">S</div>
+        <div>
+            <strong>Peserta Didik</strong>
+            <small>Siswa Fisika SMA</small>
+        </div>
+    </div>
+</header>
+
+<div class="simulation-page">
+
+    <header class="simulation-header">
+        <h1>VIRTUAL LAB: GERAK PARABOLA</h1>
+        <p>Laboratorium virtual untuk mempelajari pengaruh kecepatan awal, sudut elevasi, ketinggian awal, dan gravitasi terhadap lintasan proyektil.</p>
+    </header>
+
+    <div class="ach" data-ach="lab"></div>
+
+    <section class="sim-card" id="tujuan-praktikum">
+        <h2>Tujuan Praktikum</h2>
+        <ol>
+            <li>Melakukan penyelidikan virtual dengan memvariasikan kecepatan awal, sudut elevasi, ketinggian awal, dan gravitasi.</li>
+            <li>Menganalisis pengaruh sudut elevasi dan kecepatan awal terhadap tinggi maksimum, waktu tempuh, dan jangkauan.</li>
+            <li>Menentukan sudut yang menghasilkan jangkauan terjauh berdasarkan data simulasi.</li>
+            <li>Menginterpretasikan grafik lintasan (y terhadap x) serta grafik jangkauan terhadap sudut.</li>
+        </ol>
+    </section>
+
+    <section class="sim-card" id="kegiatan4">
+        <h2>Prosedur Percobaan</h2>
+        <p><b>A. Langkah-langkah percobaan</b></p>
+        <ol>
+            <li>Pilih lokasi (gravitasi). Mulailah dengan <b>Bumi</b>.</li>
+            <li>Atur kecepatan awal 20 m/s, ketinggian awal 0 m, dan sudut awal 15°.</li>
+            <li>Tekan <b>Tembakkan</b>, amati lintasan serta vektor kecepatannya.</li>
+            <li>Setelah proyektil mendarat, tekan <b>Simpan Pengamatan</b>.</li>
+            <li>Ulangi dengan sudut 30°, 45°, 60°, dan 75° tanpa mengubah variabel lain.</li>
+            <li>Variasikan kecepatan awal, ketinggian awal, atau gravitasi (satu variabel per rangkaian), lalu bandingkan grafiknya.</li>
+        </ol>
+        <div class="lab-note">Variabel bebas: sudut elevasi (atau kecepatan awal / gravitasi sesuai rangkaian percobaan). Variabel terikat: waktu tempuh, tinggi maksimum, dan jangkauan. Variabel kontrol: besaran lain yang tidak diubah. Hambatan udara diabaikan.</div>
+    </section>
+
+    <div class="simulation-layout">
+
+        <section class="control-panel">
+            <h2 class="panel-title">Pengaturan Percobaan</h2>
+
+            <div class="control-group">
+                <label for="planetSelect">1. Pilih Lokasi (Gravitasi)</label>
+                <select id="planetSelect">
+                    <option value="earth">Bumi (g = 10 m/s²)</option>
+                    <option value="moon">Bulan (g = 1,6 m/s²)</option>
+                    <option value="mars">Mars (g = 3,7 m/s²)</option>
+                    <option value="jupiter">Jupiter (g = 24,8 m/s²)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>2. Atur Kecepatan Awal (v₀)</label>
+                <div class="mass-heading"><span>Kecepatan awal</span><strong id="vDisplay">20 m/s</strong></div>
+                <input type="range" class="rng" id="vSlider" min="5" max="50" step="1" value="20">
+                <div class="slider-labels"><span>5 m/s</span><span>50 m/s</span></div>
+                <div class="mass-input-wrapper"><label for="vInput">Atau ketik manual (m/s)</label><input type="number" id="vInput" min="5" max="50" step="1" value="20"></div>
+            </div>
+
+            <div class="control-group">
+                <label>3. Atur Sudut Elevasi (θ)</label>
+                <div class="mass-heading"><span>Sudut</span><strong id="aDisplay">45°</strong></div>
+                <input type="range" class="rng" id="aSlider" min="0" max="90" step="1" value="45">
+                <div class="slider-labels"><span>0°</span><span>90°</span></div>
+                <div class="mass-input-wrapper"><label for="aInput">Atau ketik manual (°)</label><input type="number" id="aInput" min="0" max="90" step="1" value="45"></div>
+            </div>
+
+            <div class="control-group">
+                <label>4. Atur Ketinggian Awal (h₀)</label>
+                <div class="mass-heading"><span>Ketinggian</span><strong id="hDisplay">0 m</strong></div>
+                <input type="range" class="rng" id="hSlider" min="0" max="50" step="1" value="0">
+                <div class="slider-labels"><span>0 m</span><span>50 m</span></div>
+                <div class="mass-input-wrapper"><label for="hInput">Atau ketik manual (m)</label><input type="number" id="hInput" min="0" max="50" step="1" value="0"></div>
+            </div>
+
+            <div class="control-group">
+                <label>5. Tampilan</label>
+                <label class="chk"><input type="checkbox" id="showVectors" checked> Tampilkan vektor kecepatan</label>
+                <label class="chk"><input type="checkbox" id="showGhosts" checked> Tampilkan lintasan tersimpan</label>
+                <div class="mass-input-wrapper"><label for="speedSelect">Kecepatan animasi</label>
+                    <select id="speedSelect"><option value="0.5">Lambat (0,5×)</option><option value="1" selected>Normal (1×)</option><option value="2">Cepat (2×)</option></select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>6. Kontrol Simulasi</label>
+                <div class="control-buttons">
+                    <button class="action-button start-button" id="fireButton" type="button">🎯 Tembakkan</button>
+                    <button class="action-button reset-button" id="resetButton" type="button">↻ Reset</button>
+                </div>
+                <button class="action-button save-button" id="saveButton" type="button" disabled>+ Simpan Pengamatan</button>
+            </div>
+        </section>
+
+        <section class="experiment-panel">
+            <h2 class="panel-title">Visualisasi Eksperimen</h2>
+            <div class="experiment-stage"><canvas id="experimentCanvas">Browser tidak mendukung Canvas.</canvas></div>
+            <div class="simulation-status" id="simulationStatus">Status: Atur parameter, lalu tekan "Tembakkan".</div>
+
+            <div class="measurement-grid">
+                <div class="measurement-card"><span>Komponen Horizontal (vₓ)</span><h3 id="vxValue">-</h3><small class="formula-line" id="vxFormula"></small></div>
+                <div class="measurement-card"><span>Komponen Vertikal Awal (v₀y)</span><h3 id="vy0Value">-</h3><small class="formula-line" id="vy0Formula"></small></div>
+                <div class="measurement-card"><span>Waktu (t)</span><h3 id="timeValue">0 s</h3><small class="formula-line" id="timeFormula"></small></div>
+                <div class="measurement-card"><span>Tinggi Maksimum</span><h3 id="heightValue">0 m</h3><small class="formula-line" id="heightFormula"></small></div>
+                <div class="measurement-card"><span>Jarak Mendatar / Jangkauan</span><h3 id="rangeValue">0 m</h3><small class="formula-line" id="rangeFormula"></small></div>
+                <div class="measurement-card"><span>Laju Sesaat (v)</span><h3 id="speedValue">-</h3><small class="formula-line" id="speedFormula"></small></div>
+            </div>
+
+            <div class="formula-steps" id="formulaSteps"></div>
+        </section>
+
+        <section class="control-panel formula-panel">
+            <div class="formula-info">
+                <strong>Rumus yang Digunakan</strong>
+                <div class="formula-group"><h4>Penguraian kecepatan awal</h4>
+                    <div class="eq-line">vₓ = v₀ cos θ &emsp; v₀y = v₀ sin θ</div></div>
+                <div class="formula-group"><h4>Arah horizontal (GLB)</h4>
+                    <div class="eq-line">x = vₓ · t</div></div>
+                <div class="formula-group"><h4>Arah vertikal (GLBB)</h4>
+                    <div class="eq-line">v<sub>y</sub> = v₀y − g t</div>
+                    <div class="eq-line">y = h₀ + v₀y t − ½ g t²</div></div>
+                <div class="formula-group"><h4>Titik tertinggi</h4>
+                    <div class="eq-line">t<sub>p</sub> = <span class="frac"><span class="num">v₀y</span><span class="den">g</span></span> &emsp; h<sub>maks</sub> = h₀ + <span class="frac"><span class="num">v₀y²</span><span class="den">2g</span></span></div></div>
+                <div class="formula-group"><h4>Waktu total &amp; jangkauan</h4>
+                    <div class="eq-line">T = <span class="frac"><span class="num">v₀y + √(v₀y² + 2 g h₀)</span><span class="den">g</span></span></div>
+                    <div class="eq-line">R = vₓ · T &emsp; (h₀ = 0: R = <span class="frac"><span class="num">v₀² sin 2θ</span><span class="den">g</span></span>)</div></div>
+                <table class="var-legend">
+                    <tr><td>v₀</td><td>kecepatan awal (m/s)</td></tr>
+                    <tr><td>θ</td><td>sudut elevasi (°)</td></tr>
+                    <tr><td>h₀</td><td>ketinggian awal (m)</td></tr>
+                    <tr><td>g</td><td>percepatan gravitasi (m/s²)</td></tr>
+                    <tr><td>T</td><td>waktu tempuh total (s)</td></tr>
+                    <tr><td>R</td><td>jangkauan (m)</td></tr>
+                </table>
+            </div>
+            <p class="note-info">Simulasi mengabaikan hambatan udara. Nilai gravitasi Bulan, Mars, dan Jupiter dibulatkan untuk pembelajaran.</p>
+        </section>
+    </div>
+
+    <section class="result-panel data-section" id="data">
+        <div class="lab-section-head">
+            <div><h2>Data Hasil Pengamatan</h2><p>Data berasal dari percobaan yang disimpan di Virtual Laboratory ini.</p></div>
+            <div class="lab-actions">
+                <button class="lab-button lab-export" id="exportButton" type="button">↓ Ekspor CSV</button>
+                <button class="lab-button lab-delete" id="deleteButton" type="button">Hapus Data</button>
+            </div>
+        </div>
+        <div class="lab-summary">
+            <div class="lab-stat"><span>Jumlah Percobaan</span><h3 id="totalExperiments">0</h3></div>
+            <div class="lab-stat"><span>Jangkauan Terjauh</span><h3 id="maxRange">0 m</h3></div>
+            <div class="lab-stat"><span>Tinggi Maksimum Tertinggi</span><h3 id="maxHeight">0 m</h3></div>
+        </div>
+        <div class="table-wrapper">
+            <table class="observation-table">
+                <thead><tr><th>No.</th><th>Lokasi</th><th>v₀ (m/s)</th><th>θ (°)</th><th>h₀ (m)</th><th>Waktu total (s)</th><th>Tinggi maks (m)</th><th>Jangkauan (m)</th></tr></thead>
+                <tbody id="observationBody"><tr><td colspan="8">Belum ada data pengamatan.</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="result-panel data-section" id="grafik">
+        <div class="lab-section-head">
+            <div><h2>Grafik Hasil Percobaan</h2><p>Grafik dibuat dari data pengamatan di atas.</p></div>
+        </div>
+        <div class="filter-group">
+            <label for="chartMode">Jenis Grafik</label>
+            <select id="chartMode">
+                <option value="path">Lintasan (y terhadap x)</option>
+                <option value="range">Jangkauan terhadap sudut</option>
+                <option value="height">Tinggi maksimum terhadap sudut</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="gravityFilter">Pilih Lokasi</label>
+            <select id="gravityFilter"><option value="all">Semua Lokasi</option></select>
+        </div>
+        <div class="chart-description" id="chartDesc"></div>
+        <div class="chart-wrapper"><canvas id="projectileChart"></canvas></div>
+        <p id="emptyChart" class="empty-data">Belum ada data untuk ditampilkan. Lakukan percobaan lalu tekan "Simpan Pengamatan".</p>
+        <div class="analysis-grid">
+            <div class="analysis-item"><span>Jangkauan terjauh</span><h3 id="bestRange">Belum tersedia</h3></div>
+            <div class="analysis-item"><span>Tinggi maksimum tertinggi</span><h3 id="bestHeight">-</h3></div>
+            <div class="analysis-item"><span>Jumlah data dianalisis</span><h3 id="analyzedCount">0</h3></div>
+        </div>
+        <div class="analysis-note" id="analysisNote">Analisis akan muncul setelah data pengamatan tersedia.</div>
+        <div class="action-buttons" style="margin:20px 0 0">
+            <button class="primary-button" id="downloadChart" type="button">Unduh Grafik</button>
+            <button class="secondary-button" id="refreshChart" type="button">Perbarui Grafik</button>
+        </div>
+    </section>
+
+    <section class="sim-card" id="pertanyaan">
+        <h2>Pertanyaan Selama Penyelidikan</h2>
+        <p>Jawablah setelah kamu mencoba beberapa sudut, kecepatan awal, dan gravitasi, serta melihat data dan grafik di atas.</p>
+        <div class="lab-question"><p>1. Bagaimana pengaruh perubahan sudut elevasi terhadap tinggi maksimum dan jangkauan proyektil?</p><textarea id="investigation1" data-save></textarea></div>
+        <div class="lab-question"><p>2. Pada sudut berapa jangkauan terjauh diperoleh saat h₀ = 0? Bandingkan hasil sudut 30° dan 60°.</p><textarea id="investigation2" data-save></textarea></div>
+        <div class="lab-question"><p>3. Bagaimana pengaruh kecepatan awal terhadap waktu tempuh dan jangkauan?</p><textarea id="investigation3" data-save></textarea></div>
+        <div class="lab-question"><p>4. Bagaimana lintasan proyektil berubah ketika gravitasi diubah (Bumi, Bulan, Mars, Jupiter)? Jelaskan.</p><textarea id="investigation4" data-save></textarea></div>
+        <p class="lab-save-status" id="answerSaveStatus">Jawaban tersimpan otomatis dan tetap terhubung dengan LKPD Digital.</p>
+    </section>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="js/pencapaian.js"></script>
+<script src="js/app.js"></script>
+<script src="js/simulasi.js"></script>
+
+</body>
+</html>
